@@ -9,16 +9,26 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-three/drei": "^9.108.1",
+    "@react-three/fiber": "^8.16.8",
+    "@types/three": "0.152.1",
+    "gsap": "^3.13.0",
+    "jotai": "^2.8.4",
+    "maath": "^0.10.8",
+    "next": "14.2.33",
     "react": "^18",
     "react-dom": "^18",
-    "next": "14.2.33"
+    "sharp": "^0.34.4",
+    "swiper": "^12.0.2",
+    "three": "^0.166.1",
+    "three-stdlib": "^2.30.4"
   },
   "devDependencies": {
-    "typescript": "^5",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
-    "eslint-config-next": "14.2.33"
+    "eslint-config-next": "14.2.33",
+    "typescript": "^5"
   }
 }
