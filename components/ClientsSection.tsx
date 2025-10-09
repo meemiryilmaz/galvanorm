@@ -11,12 +11,6 @@ const ClientsSection: React.FC = () => {
       <div className="container-fluid client-container">
         <div className="row">
           <div className="col-12">
-            <div className="client-content">
-              <h5 className="sec-title">
-                Bize <span className="client-numbers">Güvenen</span>{' '}
-                <span className="client-text">İş</span> Ortaklarımız
-              </h5>
-            </div>
             <div className="swiper client-slider client-slider-1">
               <div className="swiper-wrapper">
                 
@@ -37,7 +31,7 @@ const ClientsSection: React.FC = () => {
                 {/* Client 3 */}
                 <div className="swiper-slide client-item">
                   <div className="client-logo">
-                    <img alt="Client Logo" src="/images/3.png" />
+                    <img alt="Client Logo" src="/images/1.png" />
                   </div>
                 </div>
 

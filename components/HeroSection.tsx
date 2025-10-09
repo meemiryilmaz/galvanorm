@@ -25,7 +25,7 @@ declare global {
 const HeroSection: React.FC = () => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [player, setPlayer] = useState<VimeoPlayer | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [showPlayIcon, setShowPlayIcon] = useState(false);
@@ -164,15 +164,56 @@ const HeroSection: React.FC = () => {
               <i className="tji-excellence"></i> 25 YILLIK DENEYİM
             </span>
             <h1 className="banner-title title-anim">
-              Yenilikçi Yüzey Yenileme <span>Teknolojileri.</span>
+              Yüzey İşleme Tesislerinde <span>Mükemmelliğin Mühendisliği.</span>
             </h1>
             <div className="banner-desc-area wow fadeInUp" data-wow-delay=".7s">
-              <a className="banner-link" href="about.html">
-                <span><i className="tji-arrow-right-big"></i></span>
+              <a className="banner-link" href="about.html" style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                <span style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '60px',
+                  height: '60px',
+                  animation: 'rotate3D 8s ease-in-out infinite',
+                  transformStyle: 'preserve-3d'
+                }}>
+                  <img 
+                    src="/images/favicon.svg" 
+                    alt="Logo" 
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'contain',
+                      display: 'block'
+                    }}
+                  />
+                </span>
               </a>
+              <style jsx>{`
+                @keyframes rotate3D {
+                  0% {
+                    transform: perspective(400px) rotateY(0deg) rotateX(0deg);
+                  }
+                  25% {
+                    transform: perspective(400px) rotateY(180deg) rotateX(10deg);
+                  }
+                  50% {
+                    transform: perspective(400px) rotateY(360deg) rotateX(0deg);
+                  }
+                  75% {
+                    transform: perspective(400px) rotateY(180deg) rotateX(-10deg);
+                  }
+                  100% {
+                    transform: perspective(400px) rotateY(0deg) rotateX(0deg);
+                  }
+                }
+              `}</style>
               <div className="banner-desc">
-                Yüksek kalite galvaniz çözümlerimizle çeliği koruyor, endüstriye uzun ömürlü ve 
-                güvenilir ürünler kazandırıyoruz.
+                Galvano sistemleri, otomatik askı kaplama ve özel tasarım çözümlerle sanayinin her alanına değer katıyoruz.
               </div>
             </div>
           </div>
@@ -187,12 +228,16 @@ const HeroSection: React.FC = () => {
             className="banner-img banner-video"
             style={{ 
               position: 'relative',
+              width: '100%',
+              height: '100%',
               opacity: videoLoaded ? 1 : 0,
-              transition: 'opacity 1.5s ease-in-out'
+              transition: 'opacity 1.5s ease-in-out',
+              overflow: 'hidden',
+              borderRadius: '10px'
             }}>
             <iframe 
               ref={iframeRef}
-              src="https://player.vimeo.com/video/1123652493?badge=0&byline=0&title=0&portrait=0&autopause=0&autoplay=1&muted=1&loop=1&controls=0&background=0" 
+              src="https://player.vimeo.com/video/1123652493?badge=0&byline=0&title=0&portrait=0&autopause=0&autoplay=0&muted=1&loop=1&controls=0&background=0"
               frameBorder="0" 
               allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
               referrerPolicy="strict-origin-when-cross-origin"
@@ -200,12 +245,13 @@ const HeroSection: React.FC = () => {
               allowFullScreen
               style={{ 
                 position: 'absolute', 
-                top: '-1px', 
-                left: '-1px', 
-                width: 'calc(100% + 2px)', 
-                height: 'calc(100% + 2px)', 
-                borderRadius: '10px',
-                objectFit: 'cover'
+                top: '50%', 
+                left: '50%', 
+                width: '140%', 
+                height: '140%', 
+                transform: 'translate(-50%, -50%)',
+                border: 'none',
+                display: 'block'
               }}
             />
             
